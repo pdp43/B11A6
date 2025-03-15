@@ -3,3 +3,7 @@
     font-weight: 400;
     font-style: normal;
   }
+  .active{
+    background: #3D26C7;
+    color: white;
+  }

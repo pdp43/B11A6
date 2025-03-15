@@ -20,7 +20,7 @@
     <header>
 
         <!-- start nav -->
-        <div class="border-b-1 border-gray-400 bg-gray-100">
+        <div class="border-b-1 border-gray-400 bg-gray-100 overflow-hidden fixed w-full z-10 ">
             <nav class="flex justify-between w-11/12 mx-auto py-5">
                 <div class="flex items-center poppins">
                     <h1 class="font-semibold text-xl">English</h1>
@@ -30,17 +30,17 @@
                 <div class="flex gap-5">
                     <div>
                         <button
-                            class="btn border border-blue-600 text-blue-600 poppins hover:bg-blue-300 hover:text-white"><i
+                            class="btn border border-blue-600 text-blue-600 poppins hover:bg-blue-800 hover:text-white"><i
                                 class="fa-solid fa-circle-question"></i> FAQ</button>
                     </div>
                     <div>
                         <button
-                            class="btn poppins border border-blue-600 text-blue-600  hover:bg-blue-300 hover:text-white"><i
+                            class="btn poppins border border-blue-600 text-blue-600  hover:bg-blue-800 hover:text-white"><i
                                 class="fa-solid fa-book-open"></i> Learn</button>
                     </div>
                     <div>
                         <button
-                            class="btn poppins border border-blue-600 text-blue-600  hover:bg-blue-300 hover:text-white"><i
+                            class="btn poppins border border-blue-600 text-blue-600  hover:bg-blue-800 hover:text-white"><i
                                 class="fa-solid fa-arrow-right-from-bracket"></i> Log out</button>
                     </div>
                 </div>
@@ -71,50 +71,75 @@
 
     </header>
     <main>
-        <section class="text-center mt-8"> 
-            <h1 class="font-bold text-4xl poppins mb-4"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h1>
-            <div id="lessonId" class="flex justify-center">
-                <button class="border border-blue-600 p-2">lesson-1</button>
+        <section class="text-center mt-8">
+            <h1 class="font-bold text-4xl poppins mb-4"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies
+            </h1>
+            <div id="lessonId" class="flex justify-center gap-4">
+
             </div>
         </section>
-        <section>
-            <div class="bg-gray-100 text-center py-10 mt-14 w-11/12 mx-auto rounded-lg">
-                <h1 class="text-[#79716B] poppins">আপনি এখনো কোন Lesson Select করেন</h1>
+        <section id="word-container" class="bg-gray-100  py-10 mt-14 w-11/12 mx-auto rounded-lg p-4">
+            <div id="wordContainer" class="text-center">
+                <h1 class="text-[#79716B] poppins">আপনি এখনো কোন Lesson Select করেন নি
+                </h1>
                 <h1 class="font-medium text-3xl mt-2">একটি Lesson Select করুন।</h1>
             </div>
         </section>
         <section class="py-36 mb-5 border-b-1 border-gray-400  w-11/12 mx-auto">
-            <h1 class="poppins text-center font-bold text-4xl mb-12"><span class="text-[#00BCFF]">Frequently</span> Asked Questions</h1>
+            <h1 class="poppins text-center font-bold text-4xl mb-12"><span class="text-[#00BCFF]">Frequently</span>
+                Asked Questions</h1>
             <div class="collapse collapse-plus bg-gray-100 mb-4 border border-base-300 mt-12">
                 <input type="radio" name="my-accordion-3" checked="checked" />
-                <div class="collapse-title font-semibold poppins text-lg">1. How can I start learning English on this website?</div>
-                <div class="collapse-content text-[#62748E] poppins">Click the "Sign Up" button in the top right corner and follow the registration process.</div>
-              </div>
-              <div class="collapse collapse-plus bg-gray-100 mb-4 border border-base-300">
+                <div class="collapse-title font-semibold poppins text-lg">1. How can I start learning English on this
+                    website?</div>
+                <div class="collapse-content text-[#62748E] poppins">Click the "Sign Up" button in the top right corner
+                    and follow the registration process.</div>
+            </div>
+            <div class="collapse collapse-plus bg-gray-100 mb-4 border border-base-300">
                 <input type="radio" name="my-accordion-3" />
                 <div class="collapse-title font-semibold poppins text-lg">2. Is this website free to use?</div>
                 <div class="collapse-content text-[#62748E] poppins">Yes.This website is free for all.</div>
-              </div>
-              <div class="collapse collapse-plus bg-gray-100 mb-4 border border-base-300">
+            </div>
+            <div class="collapse collapse-plus bg-gray-100 mb-4 border border-base-300">
                 <input type="radio" name="my-accordion-3" />
-                <div class="collapse-title font-semibold poppins text-lg">3.  Do I need to create an account?</div>
+                <div class="collapse-title font-semibold poppins text-lg">3. Do I need to create an account?</div>
                 <div class="collapse-content text-[#62748E] poppins">Yes.You need to create account first.</div>
-              </div>
-              <div class="collapse collapse-plus bg-gray-100 mb-4 border border-base-300">
+            </div>
+            <div class="collapse collapse-plus bg-gray-100 mb-4 border border-base-300">
                 <input type="radio" name="my-accordion-3" />
-                <div class="collapse-title font-semibold poppins text-lg">3. How can I build my English vocabulary?</div>
+                <div class="collapse-title font-semibold poppins text-lg">3. How can I build my English vocabulary?
+                </div>
                 <div class="collapse-content text-[#62748E] poppins">Practice vocabulary everyday in this website.</div>
-              </div>
-              <div class="collapse collapse-plus bg-gray-100 mb-4 border border-base-300">
+            </div>
+            <div class="collapse collapse-plus bg-gray-100 mb-4 border border-base-300">
                 <input type="radio" name="my-accordion-3" />
-                <div class="collapse-title font-semibold poppins text-lg">5. Do you offer certificates for completed courses?</div>
-                <div class="collapse-content text-[#62748E] poppins">No,we don't offer certificates for completing courses</div>
-              </div>
+                <div class="collapse-title font-semibold poppins text-lg">5. Do you offer certificates for completed
+                    courses?</div>
+                <div class="collapse-content text-[#62748E] poppins">No,we don't offer certificates for completing
+                    courses</div>
+            </div>
         </section>
     </main>
-    <footer>
-        <div>
-            
+    <footer class="">
+        <div class="flex w-11/12 mx-auto justify-between items-center py-12">
+            <div>
+                <div class="flex items-center poppins">
+                    <h1 class="font-semibold text-2xl">English</h1>
+                    <img src="assets/logo.png" alt="">
+                    <h1 class="font-semibold text-2xl">জানালা</h1>
+                </div>
+                <h1 class="font-medium text-lg poppins mt-2">ইংরেজি শিখুন সহজে</h1>
+                <h1 class="poppins">Providing ED-Tech Applications since 2025</h1>
+            </div>
+            <div>
+                <h1 class="text-[#18181B] font-semibold text-lg">Follow us</h1>
+                <div class="flex gap-3">
+                    <div><a href=""><i class="fa-brands fa-facebook"></i></a></div>
+                    <div><a href=""><i class="fa-brands fa-youtube"></i></a></div>
+                    <div><a href=""><i class="fa-brands fa-instagram"></i></a></div>
+
+                </div>
+            </div>
         </div>
     </footer>
     <script src="script/index.js"></script>
