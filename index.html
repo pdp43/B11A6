@@ -29,14 +29,16 @@
                 </div>
                 <div class="flex gap-5">
                     <div>
+                        <a href="#faq" id="navLink" >
                         <button
-                            class="btn border border-blue-600 text-blue-600 poppins hover:bg-blue-800 hover:text-white"><i
-                                class="fa-solid fa-circle-question"></i> FAQ</button>
+                             class="btn border border-blue-600 text-blue-600 poppins hover:bg-blue-800 hover:text-white"><i
+                                class="fa-solid fa-circle-question"></i> FAQ</button></a>
                     </div>
                     <div>
+                        <a href="#word-container" id="navLink" >
                         <button
                             class="btn poppins border border-blue-600 text-blue-600  hover:bg-blue-800 hover:text-white"><i
-                                class="fa-solid fa-book-open"></i> Learn</button>
+                                class="fa-solid fa-book-open"></i> Learn</button></a>
                     </div>
                     <div>
                         <button
@@ -85,7 +87,7 @@
                 <h1 class="font-medium text-3xl mt-2">একটি Lesson Select করুন।</h1>
             </div>
         </section>
-        <section class="py-36 mb-5 border-b-1 border-gray-400  w-11/12 mx-auto">
+        <section id="faq" class="py-36 mb-5 border-b-1 border-gray-400  w-11/12 mx-auto">
             <h1 class="poppins text-center font-bold text-4xl mb-12"><span class="text-[#00BCFF]">Frequently</span>
                 Asked Questions</h1>
             <div class="collapse collapse-plus bg-gray-100 mb-4 border border-base-300 mt-12">
@@ -142,6 +144,18 @@
             </div>
         </div>
     </footer>
+    <dialog id="word_details" class="modal">
+        <div class="modal-box">
+          <div id="modal-container"></div>
+    
+          <div class="modal-action justify-start">
+            <form method="dialog">
+              <!-- if there is a button in form, it will close the modal -->
+              <button class="btn btn-primary flex flex-row ">Complete Learning</button>
+            </form>
+          </div>
+        </div>
+      </dialog>
     <script src="script/index.js"></script>
 </body>
 

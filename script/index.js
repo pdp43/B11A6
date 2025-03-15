@@ -1,10 +1,21 @@
 function removeActiveClass() {
     const activeButtons = document.getElementsByClassName("active");
     for (let btn of activeButtons) {
-      btn.classList.remove("active");
+        btn.classList.remove("active");
     }
-  }
-
+}
+document.querySelectorAll('#navLink').forEach((navBtn) => {
+    navBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute("href"));
+      if (target) {
+        window.scrollTo({
+          top: target.offsetTop - 50, 
+          behavior: "smooth",
+        });
+      }
+    });
+  });
 
 function loadCategories() {
     fetch("https://openapi.programming-hero.com/api/levels/all")
@@ -32,11 +43,11 @@ const loadCategoryLesson = (id) => {
     fetch(url)
         .then((res) => res.json())
         .then((data) => {
-             removeActiveClass();
+            removeActiveClass();
             //no active class
             // console.log(data.data)
-             const clickedButton = document.getElementById(`btn-${id}`);
-             clickedButton.classList.add("active");
+            const clickedButton = document.getElementById(`btn-${id}`);
+            clickedButton.classList.add("active");
 
             displayWords(data.data);
         });
@@ -64,7 +75,7 @@ const displayWords = (Words) => {
     }
 
     Words.forEach((Word) => {
-        console.log(Word);
+        //console.log(Word);
 
         wordContainer.classList.add("grid");
         wordContainer.classList.add("grid-cols-3");
@@ -81,7 +92,8 @@ const displayWords = (Words) => {
                             <h1 class="font-bold text-xl poppins">"${Word.meaning} / ${Word.pronunciation}"</h1>
                             <div class="flex justify-between mt-8">
                                 <div>
-                                    <button class="btn btn-sm"><i class="fa-solid fa-circle-info"></i></button>
+                                    <button onclick=loadWardDetails('${Word.id}') class="btn btn-sm">
+                                    <i class="fa-solid fa-circle-info"></i></button>
                                 </div>
                                 <div>
                                     <button class="btn btn-sm"><i class="fa-solid fa-volume-high"></i></button>
@@ -96,6 +108,32 @@ const displayWords = (Words) => {
     // hideLoader();
 };
 
+const loadWardDetails = (wordId) => {
+    //console.log(wordId);
+    const url = `https://openapi.programming-hero.com/api/word/${wordId}`;
+    fetch(url)
+      .then((res) => res.json())
+      .then((data) => displayWordtails(data.data));
+  };
+  const displayWordtails = (wordDetails) => {
+    console.log(wordDetails);
+    document.getElementById("word_details").showModal();
+    const detailsContainer = document.getElementById("modal-container");
+  
+    detailsContainer.innerHTML = `
+     <div class="border border-gray-400 p-4 rounded-lg">
+                <h1 class="poppins font-semibold text-4xl my-4">${wordDetails.word} (<i class="fa-solid fa-microphone-lines"></i>:${wordDetails.pronunciation})</h1>
+                <h1 class="font-semibold text-2xl">Meaning</h1>
+                <h1 class="font-medium text-2xl mt-2 mb-4">${wordDetails.meaning}</h1>
+                <h1 class="font-semibold text-2xl">Example</h1>
+                <h1 class="font-medium text-xl mt-2 mb-4">${wordDetails.sentence}</h1>
+                <h1 class="font-semibold text-2xl my-2">সমার্থক শব্দ গুলো</h1>
+                <button class="btn bg-blue-100">${wordDetails.synonyms[0]}</button>
+                <button class="btn bg-blue-100">${wordDetails.synonyms[1]}</button>
+                <button class="btn bg-blue-100">${wordDetails.synonyms[2]}</button>
+            </div>
+    `;
+  };
 
 
 
