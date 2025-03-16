@@ -133,7 +133,7 @@ const displayWords = (Words) => {
                         <div class="text-center">
                             <h1 class="font-bold text-3xl poppins">${Word.word}</h1>
                             <h1 class="my-4 font-medium text-lg poppins">Meaning /Pronounciation</h1>
-                            <h1 class="font-bold text-xl poppins">"${Word.meaning} / ${Word.pronunciation}"</h1>
+                            <h1 class="font-bold text-xl poppins">"${(Word.meaning==null)? "অর্থ নেই" : Word.meaning} / ${Word.pronunciation}"</h1>
                             <div class="flex justify-between mt-8">
                                 <div>
                                     <button onclick=loadWardDetails('${Word.id}') class="btn btn-sm">
@@ -161,6 +161,9 @@ const loadWardDetails = (wordId) => {
   };
   const displayWordtails = (wordDetails) => {
     console.log(wordDetails);
+    // if(wordDetails.meaning===null){
+    //   console.log("null is here");
+    // }
     document.getElementById("word_details").showModal();
     const detailsContainer = document.getElementById("modal-container");
   
@@ -168,16 +171,26 @@ const loadWardDetails = (wordId) => {
      <div class="border border-gray-400 p-4 rounded-lg">
                 <h1 class="poppins font-semibold text-4xl my-4">${wordDetails.word} (<i class="fa-solid fa-microphone-lines"></i>:${wordDetails.pronunciation})</h1>
                 <h1 class="font-semibold text-2xl">Meaning</h1>
-                <h1 class="font-medium text-2xl mt-2 mb-4">${wordDetails.meaning}</h1>
+                <h1 class="font-medium text-2xl mt-2 mb-4">${(wordDetails.meaning==null)? "অর্থ নেই" : wordDetails.meaning}</h1>
                 <h1 class="font-semibold text-2xl">Example</h1>
                 <h1 class="font-medium text-xl mt-2 mb-4">${wordDetails.sentence}</h1>
                 <h1 class="font-semibold text-2xl my-2">সমার্থক শব্দ গুলো</h1>
-                <button class="btn bg-blue-100">${wordDetails.synonyms[0]}</button>
-                <button class="btn bg-blue-100">${wordDetails.synonyms[1]}</button>
-                <button class="btn bg-blue-100">${wordDetails.synonyms[2]}</button>
+                
+                <div id="synoname" class="synonameButton"></div>
             </div>
     `;
+    const synonameButton = document.getElementById("synoname");
+
+    for(const syn of wordDetails.synonyms){
+      const btn = document.createElement("button");
+      btn.innerHTML=`${syn}`;
+      btn.classList.add("btn");
+      btn.classList.add("mr-2");
+      btn.classList.add("bg-blue-100");
+      synonameButton.append(btn)
+    }
   };
+
 
 
 
