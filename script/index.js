@@ -1,3 +1,12 @@
+const showLoader = () => {
+  document.getElementById("loader").classList.remove("hidden");
+  document.getElementById("word-container").classList.add("hidden");
+};
+const hideLoader = () => {
+  document.getElementById("loader").classList.add("hidden");
+  document.getElementById("word-container").classList.remove("hidden");
+};
+
 function removeActiveClass() {
     const activeButtons = document.getElementsByClassName("active");
     for (let btn of activeButtons) {
@@ -16,6 +25,41 @@ document.querySelectorAll('#navLink').forEach((navBtn) => {
       }
     });
   });
+
+  function reloadPage() {
+    location.reload();
+  }
+
+// --------------------------------- handle login form     -----------------------------------------------
+
+document.getElementById("loginButton").addEventListener("click", function() {
+    let inputName = document.getElementById("nameInput");
+    let passworInput = document.getElementById("passworInput");
+    if(passworInput.value=="" && inputName.value==""){
+        alert("Enter your name and password");
+    }
+    else if(inputName.value==""){
+        alert("Enter your name");
+    }
+    else if(passworInput.value==""){
+        alert("Enter your Password");
+    }
+    else if(passworInput.value!=="123456"){
+        alert("Enter right Password");
+    }
+    else{
+        alert("welcome to English Janala")
+        document.getElementById("banner").classList.add("hidden");
+        document.getElementById("navHid").classList.remove("hidden");
+        document.getElementById("learnHid").classList.remove("hidden");
+        document.getElementById("word-container").classList.remove("hidden");
+        document.getElementById("faq").classList.remove("hidden");
+    }
+    passworInput.value="";
+    inputName.value="";
+});
+
+// ------------------------------------ done login form     -------------------------------------------------
 
 function loadCategories() {
     fetch("https://openapi.programming-hero.com/api/levels/all")
@@ -36,7 +80,7 @@ function displayCategories(categories) {
     }
 }
 const loadCategoryLesson = (id) => {
-    // showLoader();
+     showLoader();
     const url = `https://openapi.programming-hero.com/api/level/${id}`;
     //console.log(url);
 
@@ -70,7 +114,7 @@ const displayWords = (Words) => {
                 <h1 class="font-medium text-3xl mt-2">নেক্সট Lesson এ যান</h1>
             </div>
       `;
-        //hideLoader();
+        hideLoader();
         return;
     }
 
@@ -105,7 +149,7 @@ const displayWords = (Words) => {
         //append
         wordContainer.append(WordCard);
     });
-    // hideLoader();
+     hideLoader();
 };
 
 const loadWardDetails = (wordId) => {
